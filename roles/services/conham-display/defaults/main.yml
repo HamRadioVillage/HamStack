@@ -1,9 +1,11 @@
 ---
 hamstack_conham_display_enabled: false
-hamstack_conham_source_mode: mirror
-hamstack_conham_source_url: https://conham.radio/
-hamstack_conham_event_path: /dc
-hamstack_conham_refresh_minutes: 15
+hamstack_conham_source_repo: https://codeberg.org/alatartheblue/conham.radio.git
+hamstack_conham_source_ref: main
+hamstack_conham_index_page: conham.radio.html
+hamstack_conham_aliases:
+  dc: dc34
+hamstack_conham_refresh_interval: 1d
 hamstack_conham_data_dir: "{{ (hamstack_data_dir | default('/var/lib/hamstack')) ~ '/conham-display' }}"
 hamstack_conham_https_bind: 0.0.0.0
 hamstack_conham_https_port: 8446

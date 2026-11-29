@@ -70,7 +70,7 @@ it owns.
 | OpenHamClock | `visual/openhamclock` | Implemented container deployment |
 | Generic browser kiosk | `desktop/kiosk` | Implemented |
 | Conference Blur Deck to Roku/DLNA | `services/blur-deck` | Implemented |
-| Local CONHAM conference RF information | `services/conham-display` | Implemented last-known-good mirror |
+| Local CONHAM conference RF information | `services/conham-display` | Implemented last-known-good git copy |
 
 ## Shared services
 
@@ -140,7 +140,7 @@ device, Pi number, or hostname always performs a particular job.
 Where useful, HamStack favors local capability over dependence on conference
 Internet access. Current examples include:
 
-- local CONHAM mirroring with last-known-good behavior;
+- local CONHAM copy from the upstream repository with last-known-good behavior;
 - local DCDash/Gatus/logging services;
 - local DNS;
 - local Blur Deck media distribution;

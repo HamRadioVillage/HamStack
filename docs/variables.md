@@ -688,16 +688,17 @@ This is the exhaustive index of `hamstack_*` variables currently declared by the
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
+| `hamstack_conham_aliases` | `{dc: dc34}` | Short paths mapped to pages, mirroring upstream's server-side aliases (`/dc` serves `dc34.html`). |
 | `hamstack_conham_autostart` | `true` | Enable/start the managed service or desktop autostart entry. |
 | `hamstack_conham_caddy_image` | `caddy:2-alpine` | Container image used by this role. |
 | `hamstack_conham_data_dir` | `{{ (hamstack_data_dir \| default('/var/lib/hamstack')) ~ '/conham-display' }}` | Persistent data directory used by this role. |
 | `hamstack_conham_display_enabled` | `false` | Enable the services/conham-display role/capability. |
-| `hamstack_conham_event_path` | `/dc` | Configuration value for conham event path; see the services/conham-display role README for operational context. |
 | `hamstack_conham_https_bind` | `0.0.0.0` | Configuration value for conham https bind; see the services/conham-display role README for operational context. |
 | `hamstack_conham_https_port` | `8446` | Network port used by this setting. |
-| `hamstack_conham_refresh_minutes` | `15` | Configuration value for conham refresh minutes; see the services/conham-display role README for operational context. |
-| `hamstack_conham_source_mode` | `mirror` | Configuration value for conham source mode; see the services/conham-display role README for operational context. |
-| `hamstack_conham_source_url` | `https://conham.radio/` | Configuration value for conham source url; see the services/conham-display role README for operational context. |
+| `hamstack_conham_index_page` | `conham.radio.html` | Repository file served at `/`. |
+| `hamstack_conham_refresh_interval` | `1d` | How often to check upstream for a new commit; shorten (for example `15min`) during a conference. |
+| `hamstack_conham_source_ref` | `main` | Branch or tag deployed from the upstream repository. |
+| `hamstack_conham_source_repo` | `https://codeberg.org/alatartheblue/conham.radio.git` | Upstream CONHAM git repository. |
 | `hamstack_conham_tls_host` | `{{ inventory_hostname }}` | Configuration value for conham tls host; see the services/conham-display role README for operational context. |
 
 ## `services/dcdash`

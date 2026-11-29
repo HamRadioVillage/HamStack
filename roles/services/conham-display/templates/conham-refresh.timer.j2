@@ -1,9 +1,9 @@
 [Unit]
-Description=Periodically refresh local CONHAM mirror
+Description=Periodically refresh local CONHAM copy
 
 [Timer]
 OnBootSec=2min
-OnUnitActiveSec={{ hamstack_conham_refresh_minutes }}min
+OnUnitActiveSec={{ hamstack_conham_refresh_interval }}
 Persistent=true
 
 [Install]

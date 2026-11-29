@@ -35,6 +35,17 @@ releases when needed to establish a durable public contract.
   Ansible backup copies by default (`hamstack_wpsd_config_backups`), and WPSD
   pass-through settings are written with `no_log`.
 
+### Changed
+
+- `services/conham-display`: the local copy now comes from the upstream CONHAM
+  git repository instead of a full `wget` crawl of conham.radio. Each refresh
+  runs `git ls-remote` and fetches only when the upstream commit changes. The
+  refresh interval is now `hamstack_conham_refresh_interval` (default `1d`)
+  and the local Caddyfile reproduces upstream's clean URLs and aliases
+  (`hamstack_conham_aliases`). `hamstack_conham_source_mode`,
+  `hamstack_conham_source_url`, `hamstack_conham_event_path`, and
+  `hamstack_conham_refresh_minutes` are removed.
+
 ### Fixed
 
 - Site variables moved from `group_vars/all.yml` to `group_vars/all/main.yml` in the

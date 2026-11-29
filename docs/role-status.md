@@ -36,7 +36,7 @@ validation.
 - `packet/winlink` — Pat install/config/web service with operator-selected Winlink transports.
 - `services/blur-deck` — ReadyMedia/MiniDLNA media directory for Roku/DLNA conference displays.
 - `services/cloudlog` — native Apache/PHP/MariaDB local Cloudlog deployment; upstream web setup remains operator-owned.
-- `services/conham-display` — transactional last-known-good local mirror of conham.radio behind HTTPS.
+- `services/conham-display` — transactional last-known-good local copy of the conham.radio source repository behind HTTPS.
 - `services/dcdash` — DCDash Python/Gunicorn/systemd deployment with native TLS and health verification; source repo is operator supplied.
 - `services/gatus` — containerized Gatus status page behind HTTPS with HamStack-derived and operator-defined checks.
 - `services/gps-time` — gpsd + chrony GNSS/PPS reference with opt-in LAN NTP service.
@@ -67,7 +67,7 @@ validation.
 - `packet/linbpq` does not redistribute LinBPQ or automatically select an upstream binary.
 - `packet/winlink` exposes Pat transports but does not automatically deploy every modem/rig stack.
 - `services/cloudlog` and `services/wavelog` intentionally leave application setup/logging workflow to their upstream products.
-- `services/conham-display` mirrors rendered HTML today; Markdown-native building and Roku-specific rendering can come later.
+- `services/conham-display` serves upstream's static HTML; upstream URL aliases are reproduced in `hamstack_conham_aliases` and need manual updates. Roku-specific rendering can come later.
 - `visual/openwebrx` does not yet create an admin account or receiver profiles.
 
 ## Deployment profiles

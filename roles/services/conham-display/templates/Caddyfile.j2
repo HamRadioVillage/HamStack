@@ -1,5 +1,11 @@
 https://{{ hamstack_conham_tls_host }} {
     tls internal
     root * /srv/conham/current
+{% for alias, page in hamstack_conham_aliases | dictsort %}
+    rewrite /{{ alias }} /{{ page }}.html
+{% endfor %}
+    rewrite / /{{ hamstack_conham_index_page }}
+    # Upstream serves extensionless URLs (/saintcon -> saintcon.html).
+    try_files {path} {path}.html
     file_server
 }

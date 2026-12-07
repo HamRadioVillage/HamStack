@@ -512,7 +512,7 @@ is the current supported representation.
 
 | Variable | Type | Default | Scope | Purpose |
 | --- | --- | --- | --- | --- |
-| `hamstack_conham_source_repo` | string | `https://codeberg.org/alatartheblue/conham.radio.git` | role | Upstream CONHAM git repository. |
+| `hamstack_conham_source_repo` | string | `https://github.com/nkbooth/conham.radio.git` | role | Upstream CONHAM git repository. |
 | `hamstack_conham_source_ref` | string | `main` | role | Branch or tag deployed from the upstream repository. |
 | `hamstack_conham_index_page` | string | `conham.radio.html` | role | Repository file served at `/`. |
 | `hamstack_conham_aliases` | dictionary | `{dc: dc34}` | role | Short paths mapped to pages, mirroring upstream's server-side aliases (`/dc` serves `dc34.html`). |

@@ -4,7 +4,7 @@ Maintains a last-known-good local copy of `conham.radio` for conference use when
 WAN connectivity is unreliable.
 
 The role checks out the upstream CONHAM source repository
-(`codeberg.org/alatartheblue/conham.radio`) and serves the static files locally
+(`github.com/nkbooth/conham.radio`) and serves the static files locally
 through a Caddy HTTPS container. Each refresh first runs `git ls-remote`; when
 the upstream commit is unchanged it exits without fetching anything. When it has
 changed, the role shallow-fetches that commit into a release directory named by

@@ -698,7 +698,7 @@ This is the exhaustive index of `hamstack_*` variables currently declared by the
 | `hamstack_conham_index_page` | `conham.radio.html` | Repository file served at `/`. |
 | `hamstack_conham_refresh_interval` | `1d` | How often to check upstream for a new commit; shorten (for example `15min`) during a conference. |
 | `hamstack_conham_source_ref` | `main` | Branch or tag deployed from the upstream repository. |
-| `hamstack_conham_source_repo` | `https://codeberg.org/alatartheblue/conham.radio.git` | Upstream CONHAM git repository. |
+| `hamstack_conham_source_repo` | `https://github.com/nkbooth/conham.radio.git` | Upstream CONHAM git repository. |
 | `hamstack_conham_tls_host` | `{{ inventory_hostname }}` | Configuration value for conham tls host; see the services/conham-display role README for operational context. |
 
 ## `services/dcdash`

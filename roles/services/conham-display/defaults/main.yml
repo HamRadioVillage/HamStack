@@ -1,6 +1,6 @@
 ---
 hamstack_conham_display_enabled: false
-hamstack_conham_source_repo: https://codeberg.org/alatartheblue/conham.radio.git
+hamstack_conham_source_repo: https://github.com/nkbooth/conham.radio.git
 hamstack_conham_source_ref: main
 hamstack_conham_index_page: conham.radio.html
 hamstack_conham_aliases:

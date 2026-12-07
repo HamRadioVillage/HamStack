@@ -117,7 +117,7 @@ A future higher-level monitoring or super-console may aggregate one or more HamS
 
 Blur Deck now uses ReadyMedia/MiniDLNA to publish operator-supplied video to Roku/DLNA clients. Media rendering remains outside the role.
 
-CONHAM Display maintains an atomic last-known-good local mirror of conham.radio and serves it over HTTPS for HamCube/browser kiosk use when WAN connectivity is poor. Future work may consume the upstream Markdown source directly and may generate Roku-friendly presentation media, but the canonical content remains the upstream CONHAM project.
+CONHAM Display maintains an atomic last-known-good local copy of the conham.radio source repository and serves it over HTTPS for HamCube/browser kiosk use when WAN connectivity is poor. Future work may generate Roku-friendly presentation media, but the canonical content remains the upstream CONHAM project.
 
 ## 8. Meshtastic dashboard
 

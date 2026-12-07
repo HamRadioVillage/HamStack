@@ -503,11 +503,20 @@ outside this role.
 <a id="role-conham-display"></a>
 #### `conham-display`
 
-Maintains a staged, last-known-good local mirror of the rendered `conham.radio`
-site and serves it over local HTTPS. Failed refreshes leave the previous mirror
-active, making the conference frequency information useful when WAN access is
-poor. Markdown-native upstream builds and Roku-specific rendering are later
-refinements; local HTML is the current supported representation.
+Maintains a staged, last-known-good local copy of `conham.radio`, checked out
+from the upstream source repository, and serves it over local HTTPS. Refreshes
+fetch only when the upstream commit changes, and failed refreshes leave the
+previous copy active, making the conference frequency information useful when
+WAN access is poor. Roku-specific rendering is a later refinement; local HTML
+is the current supported representation.
+
+| Variable | Type | Default | Scope | Purpose |
+| --- | --- | --- | --- | --- |
+| `hamstack_conham_source_repo` | string | `https://github.com/nkbooth/conham.radio.git` | role | Upstream CONHAM git repository. |
+| `hamstack_conham_source_ref` | string | `main` | role | Branch or tag deployed from the upstream repository. |
+| `hamstack_conham_index_page` | string | `conham.radio.html` | role | Repository file served at `/`. |
+| `hamstack_conham_aliases` | dictionary | `{dc: dc34}` | role | Short paths mapped to pages, mirroring upstream's server-side aliases (`/dc` serves `dc34.html`). |
+| `hamstack_conham_refresh_interval` | systemd time span | `1d` | role | How often to check upstream for a new commit; shorten (for example `15min`) during a conference. |
 
 <a id="role-meshtastic-dashboard"></a>
 #### `meshtastic-dashboard`
@@ -840,8 +849,8 @@ summarizes the automation boundary for the newer service roles.
   `vault_hamstack_dcdash_admin_password`.
 - `services/blur-deck` manages ReadyMedia/MiniDLNA and an operator-supplied
   media directory; it does not render the deck.
-- `services/conham-display` mirrors the rendered CONHAM site transactionally and
-  serves the last successful mirror locally over HTTPS.
+- `services/conham-display` checks out the CONHAM source repository
+  transactionally and serves the last successful copy locally over HTTPS.
 - `services/meshtastic-dashboard` hosts the official Meshtastic Web client.
 - `services/cloudlog` installs the native Apache/PHP/MariaDB stack and then
   leaves Cloudlog's own installer/workflow to Cloudlog.

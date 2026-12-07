@@ -1,23 +1,39 @@
 #!/bin/sh
 set -eu
 BASE={{ hamstack_conham_data_dir | quote }}
-SOURCE={{ hamstack_conham_source_url | quote }}
+REPO={{ hamstack_conham_source_repo | quote }}
+REF={{ hamstack_conham_source_ref | quote }}
+INDEX={{ hamstack_conham_index_page | quote }}
+GIT_DIR="$BASE/repo.git"
+export GIT_DIR
+
+# ls-remote is a few hundred bytes; skip the fetch entirely when upstream is unchanged.
+REMOTE_SHA=$(git ls-remote "$REPO" "$REF" | awk 'NR == 1 { print $1 }')
+[ -n "$REMOTE_SHA" ] || { echo "CONHAM ref $REF not found at $REPO" >&2; exit 1; }
+if [ "$(readlink "$BASE/current" 2>/dev/null || true)" = "releases/$REMOTE_SHA" ] \
+  && [ -f "$BASE/current/$INDEX" ]; then
+  exit 0
+fi
+
+[ -d "$GIT_DIR" ] || git init --quiet --bare "$GIT_DIR"
+git fetch --quiet --depth 1 "$REPO" "$REF"
+SHA=$(git rev-parse FETCH_HEAD)
+
 STAGE="$BASE/staging.$$.tmp"
-TARGET="$BASE/releases/$(date +%Y%m%d%H%M%S)"
+TARGET="$BASE/releases/$SHA"
 mkdir -p "$BASE/releases"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
+git archive FETCH_HEAD | tar -x -C "$STAGE"
 
-# Mirror the rendered site rather than depending on WAN at display time.
-wget --quiet --mirror --convert-links --adjust-extension --page-requisites \
-  --no-parent --directory-prefix="$STAGE" "$SOURCE"
+# Upstream pages link to each other absolutely; make them local so kiosks stay offline-safe.
+find "$STAGE" -name '*.html' -exec sed -i 's#https://conham\.radio/\{0,1\}#/#g' {} +
 
-HOSTDIR=$(find "$STAGE" -mindepth 1 -maxdepth 1 -type d | head -n 1)
-[ -n "$HOSTDIR" ]
-[ -f "$HOSTDIR/index.html" ]
-mv "$HOSTDIR" "$TARGET"
-ln -sfn "releases/$(basename "$TARGET")" "$BASE/current.new"
+[ -f "$STAGE/$INDEX" ] || { echo "CONHAM checkout $SHA has no $INDEX" >&2; exit 1; }
+rm -rf "$TARGET"
+mv "$STAGE" "$TARGET"
+ln -sfn "releases/$SHA" "$BASE/current.new"
 mv -Tf "$BASE/current.new" "$BASE/current"
-# Keep the five newest successful mirrors.
+# Keep the five newest successful releases.
 ls -1dt "$BASE"/releases/* 2>/dev/null | tail -n +6 | xargs -r rm -rf

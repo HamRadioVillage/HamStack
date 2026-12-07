@@ -2,19 +2,10 @@
 - name: Deploy local/offline CONHAM display
   when: hamstack_conham_display_enabled | bool
   block:
-    - name: Validate CONHAM source mode
-      ansible.builtin.assert:
-        that:
-          - hamstack_conham_source_mode == 'mirror'
-        fail_msg: >-
-          CONHAM currently supports mirroring the rendered upstream site.
-          Git/Markdown-native building is outside the supported deployment
-          contract.
-
-    - name: Install CONHAM mirror dependencies
+    - name: Install CONHAM refresh dependencies
       ansible.builtin.apt:
         name:
-          - wget
+          - git
           - ca-certificates
         state: present
         update_cache: true
@@ -69,17 +60,20 @@
         daemon_reload: true
       when: _hamstack_conham_service.changed or _hamstack_conham_timer.changed
 
-    - name: Seed local CONHAM mirror when absent
+    - name: Seed local CONHAM copy when absent
       ansible.builtin.command:
         cmd: "{{ hamstack_conham_data_dir }}/conham-refresh.sh"
       args:
-        creates: "{{ hamstack_conham_data_dir }}/current/index.html"
+        creates: "{{ hamstack_conham_data_dir }}/current/{{ hamstack_conham_index_page }}"
 
     - name: Enable CONHAM refresh timer
       ansible.builtin.systemd:
         name: hamstack-conham-refresh.timer
         enabled: "{{ hamstack_conham_autostart | bool }}"
-        state: "{{ 'started' if hamstack_conham_autostart | bool else 'stopped' }}"
+        # Restart so an edited refresh interval takes effect immediately.
+        state: >-
+          {{ ('restarted' if _hamstack_conham_timer.changed else 'started')
+             if hamstack_conham_autostart | bool else 'stopped' }}
 
     - name: Render CONHAM Caddy configuration
       ansible.builtin.template:
